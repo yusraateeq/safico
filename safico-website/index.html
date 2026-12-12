@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAFI &amp; CO. Advertiser — Home</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F6F2}
+a{color:#16205C}a:hover{color:#C81E2E}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif}
+@keyframes spin3d{from{transform:rotateX(-20deg) rotateY(0deg)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+@keyframes ring{from{transform:rotateX(-8deg) rotateY(0deg)}to{transform:rotateX(-8deg) rotateY(-360deg)}}
+@keyframes orbit{from{transform:rotateX(74deg) rotateZ(0deg)}to{transform:rotateX(74deg) rotateZ(360deg)}}
+@keyframes floatA{0%,100%{transform:translate3d(0,0,90px) rotateY(16deg) rotateX(4deg)}50%{transform:translate3d(0,-22px,120px) rotateY(10deg) rotateX(8deg)}}
+@keyframes floatB{0%,100%{transform:translate3d(0,0,40px) rotateY(-18deg)}50%{transform:translate3d(0,18px,70px) rotateY(-10deg)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotateX(18deg)}50%{transform:translateY(-12px) rotateX(18deg)}}
+@keyframes drift{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(0,-20px,0) rotate(18deg)}}
+@keyframes rise{from{opacity:0;transform:perspective(900px) translate3d(0,40px,-80px) rotateX(35deg)}to{opacity:1;transform:none}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 0 0 14px rgba(37,211,102,0)}}
+.rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.tilt{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.tilt:hover{transform:perspective(900px) rotateX(7deg) rotateY(-7deg) translateY(-8px);box-shadow:0 30px 60px rgba(22,32,92,.28)}
+.tilt img{transition:transform .5s}.tilt:hover img{transform:scale(1.06)}
+.nav a{text-decoration:none;color:#fff;opacity:.85}.nav a:hover{opacity:1;color:#fff}
+.burger{display:none}
+.nl{font-family:Inter,sans-serif;font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#16205C!important;text-decoration:none;padding:12px 14px;border-radius:999px;white-space:nowrap;transition:transform .25s,background .25s,box-shadow .25s,color .25s}
+.nl:hover{background:#16205C;color:#fff!important;transform:translateY(-3px);box-shadow:0 5px 0 #D7263D}
+.nl[data-on]{background:#D7263D;color:#fff!important;box-shadow:0 4px 0 #16205C}
+@keyframes hdrStick{to{padding:0}}
+@keyframes pillStick{to{max-width:3000px;border-radius:0;border-width:0 0 2px 0;padding-left:max(24px,calc(50% - 620px));padding-right:max(24px,calc(50% - 620px));box-shadow:0 10px 30px rgba(22,32,92,.28)}}
+@supports (animation-timeline: scroll()){
+.hdr-s{animation:hdrStick linear both;animation-timeline:scroll();animation-range:0 140px}
+.hdr-s .pill{animation:pillStick linear both;animation-timeline:scroll();animation-range:0 140px}
+}
+.drop{padding:0 20px}
+.drop{display:none}
+@media (max-width:1060px){
+.nl-wrap{display:none!important}.burger{display:flex!important}
+.pill{padding:8px 12px!important}.logo{height:54px!important}
+.drop.open{display:block}
+.drop .nl{display:block;padding:15px 8px;border-radius:12px;font-size:14px;border-bottom:1px solid #E6E3DC}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<div id="root"></div>
+<template id="tpl">
+<div style="font-family: Inter, sans-serif; color: #16205C; background: #F7F6F2; min-height: 100vh; overflow-x: clip">
+
+<div style="background: {{accent}}; color: #fff; font-size: 13px; font-weight: 600">
+<div style="max-width: 1240px; margin: 0 auto; padding: 8px 32px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
+<a href="tel:+923212168915" style="color: #fff; text-decoration: none">Our phone number: +92 321 2168915</a>
+<div style="display: flex; gap: 18px; align-items: center">
+<span>Timing 11 A.M to 9:00 P.M all day</span>
+<a href="#login" style="color: #fff; text-decoration: none">Login / Register</a>
+</div>
+</div>
+</div>
+
+<header class="hdr-s" style="position: sticky; top: 0; z-index: 60; padding: 14px 20px 0; margin-bottom: 40px; background: transparent">
+<div class="pill" style="max-width: 1240px; margin: 0 auto; position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff; border: 2px solid #16205C; border-radius: 999px; padding: 8px 14px 8px 28px; box-shadow: 0 8px 0 #16205C, 0 22px 40px rgba(22,32,92,.22)">
+<nav class="nl-wrap l"  aria-label="Main" style="display: flex; gap: 2px; flex: 1 1 0">
+<a class="nl" href="#top" onClick="{{closeMenu}}" aria-current="page" data-on="1">Home</a>
+<a class="nl" href="#shop" onClick="{{closeMenu}}">Shop</a>
+<a class="nl" href="#services" onClick="{{closeMenu}}">Promotional items</a>
+<a class="nl" href="#services" onClick="{{closeMenu}}">Printing services</a>
+</nav>
+<a href="#top" aria-label="SAFI &amp; CO. Advertiser home" class="logo-wrap" style="display: flex; flex: 0 0 auto; justify-content: center; padding: 0 18px"><img class="logo" src="img/fd333c107cbd816564c3f45543f72bdf.jpg" alt="SAFI &amp; CO. Advertiser" style="height: 66px; width: auto; display: block"></a>
+<div class="r" style="display: flex; align-items: center; justify-content: flex-end; gap: 2px; flex: 1 1 0">
+<nav class="nl-wrap" aria-label="Secondary" style="display: flex; gap: 2px">
+<a class="nl" href="#offers" onClick="{{closeMenu}}">Gift sets</a>
+<a class="nl" href="#offers" onClick="{{closeMenu}}">Flash sale</a>
+<a class="nl" href="#contact" onClick="{{closeMenu}}">Contact us</a>
+</nav>
+<button aria-label="Search" style="width: 42px; height: 42px; border-radius: 50%; border: 0; background: #16205C; margin-left: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+<button class="burger" onClick="{{toggleMenu}}" aria-label="Menu" aria-expanded="{{menuOpen}}" style="width: 42px; height: 42px; border-radius: 50%; border: 0; background: {{accent}}; margin-left: 6px; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="{{burgerPath}}"></path></svg></button>
+</div>
+</div>
+<div class="drop {{navCls}}" style="max-width: 1240px; margin: 14px auto 0">
+<div style="background: #fff; border: 2px solid #16205C; border-radius: 26px; padding: 10px 20px; box-shadow: 0 8px 0 #16205C, 0 22px 40px rgba(22,32,92,.25); display: flex; flex-direction: column">
+<a class="nl" href="#top" onClick="{{closeMenu}}">Home</a><a class="nl" href="#shop" onClick="{{closeMenu}}">Shop</a><a class="nl" href="#services" onClick="{{closeMenu}}">Promotional items</a><a class="nl" href="#services" onClick="{{closeMenu}}">Printing services</a><a class="nl" href="#offers" onClick="{{closeMenu}}">Gift sets</a><a class="nl" href="#offers" onClick="{{closeMenu}}">Flash sale</a><a class="nl" href="#contact" onClick="{{closeMenu}}">Contact us</a>
+</div>
+</div>
+</header>
+
+<section id="top" style="background: #16205C; color: #fff; position: relative">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 88px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 500px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<p class="rise" style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #FFB4B4">★ SAFI &amp; CO. Advertiser · Karachi ★</p>
+<h1 class="rise" style="margin: 0; font-size: 64px; line-height: 1.02; font-weight: 800; letter-spacing: -1.5px; animation-delay: .12s">Shields, souvenirs, printing &amp; panaflex — made with your name on it.</h1>
+<p class="rise" style="margin: 0; font-size: 18px; line-height: 1.6; color: #C9CEEA; max-width: 520px; animation-delay: .24s">Acrylic, crystal and brass &amp; steel souvenirs, customized gift items, caps &amp; t-shirts, business cards, brochures, wedding cards, food boxes, sign boards and billboards.</p>
+<div class="rise" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; animation-delay: .36s">
+<a href="#shop" style="background: {{accent}}; color: #fff; text-decoration: none; padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 16px; box-shadow: 0 6px 0 #0B1240">Shop now</a>
+<a href="https://wa.me/923212168915" style="border: 1.5px solid #fff; color: #fff; text-decoration: none; padding: 15px 28px; border-radius: 999px; font-weight: 600; font-size: 16px">Need help? Chat with us</a>
+</div>
+</div>
+<div onMouseMove="{{onMove}}" onMouseLeave="{{onLeave}}" style="flex: 1 1 460px; min-width: 0; height: 520px; perspective: 1300px; display: flex; align-items: center; justify-content: center">
+<div style="position: relative; width: 100%; max-width: 520px; height: 100%; transform-style: preserve-3d; transition: transform .25s ease-out; transform: {{sceneTransform}}">
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 440px; height: 440px; margin: -220px 0 0 -220px; border-radius: 50%; border: 2px dashed rgba(255,255,255,.3); animation: orbit 22s linear infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 330px; height: 330px; margin: -165px 0 0 -165px; border-radius: 50%; border: 2px solid {{accent}}; animation: orbit 14s linear infinite reverse"></div>
+<img src="img/fe97eb59aaf88aa2313594e52df5356f.jpg" alt="Crystal souvenir" style="position: absolute; left: 0; top: 20px; width: 170px; height: 170px; object-fit: cover; border-radius: 16px; border: 4px solid #fff; box-shadow: 0 24px 50px rgba(0,0,0,.4); animation: floatA 6s ease-in-out infinite">
+<img src="img/ffc4fd86c97829cf8a138191d7b16097.jpg" alt="Gold printed t-shirts" style="position: absolute; right: 0; bottom: 24px; width: 160px; height: 200px; object-fit: cover; border-radius: 16px; border: 4px solid #fff; box-shadow: 0 24px 50px rgba(0,0,0,.4); animation: floatB 7s ease-in-out infinite">
+<div style="position: absolute; left: 50%; top: 50%; width: 200px; height: 200px; margin: -100px 0 0 -100px; transform-style: preserve-3d">
+<div style="position: relative; width: 200px; height: 200px; transform-style: preserve-3d; animation: spin3d 16s linear infinite">
+<sc-for list="{{faces}}" as="f" hint-placeholder-count="6">
+<div style="position: absolute; inset: 0; border-radius: 12px; overflow: hidden; backface-visibility: hidden; border: 3px solid #fff; background: #fff; transform: {{f.t}}">
+<img src="{{f.src}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 10px; background: rgba(22,32,92,.88); color: #fff; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 15px">{{f.label}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<div id="categories" style="background: {{accent}}; color: #fff; padding: 18px 0; transform: rotate(-2deg) scale(1.04); margin-top: -20px; overflow: hidden; white-space: nowrap; position: relative; z-index: 2">
+<div style="display: inline-flex; gap: 40px; animation: marquee 36s linear infinite; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px">
+<sc-for list="{{ticker}}" as="w" hint-placeholder-count="22"><span>{{w}} ★</span></sc-for>
+</div>
+</div>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 56px; position: relative; perspective: 1400px">
+<img src="img/2d95d7c30d0e8159e5896d2afb4caf2b.jpg" alt="" aria-hidden="true" style="position: absolute; left: 32px; top: 90px; width: 150px; height: 150px; object-fit: cover; border-radius: 20px; border: 4px solid #fff; box-shadow: 0 20px 40px rgba(22,32,92,.2); transform: rotateY(28deg) rotateZ(-6deg); animation: drift 8s ease-in-out infinite">
+<img src="img/50d2899f23092a2e7c1593f86209f02a.jpg" alt="" aria-hidden="true" style="position: absolute; right: 32px; bottom: 60px; width: 150px; height: 150px; object-fit: cover; border-radius: 20px; border: 4px solid #fff; box-shadow: 0 20px 40px rgba(22,32,92,.2); transform: rotateY(-28deg) rotateZ(6deg); animation: drift 9s ease-in-out infinite reverse">
+<div style="max-width: 780px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; gap: 22px; align-items: center">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #B81C2B">★ ★ ★</p>
+<h2 style="margin: 0; font-size: 60px; line-height: 1; font-weight: 800; color: #fff; text-shadow: 1px 1px 0 #16205C, 2px 2px 0 #16205C, 3px 3px 0 #16205C, 4px 4px 0 #16205C, 5px 5px 0 {{accent}}, 6px 6px 0 {{accent}}, 7px 7px 0 {{accent}}, 10px 14px 24px rgba(22,32,92,.25); -webkit-text-stroke: 1.5px #16205C">Welcome to Safi &amp; Co.</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.75; color: #3D4570">At Safi &amp; Co. we understand the pivotal role that printing and packaging play in shaping your brand identity, promoting your products, and leaving a lasting impression on your audience. We take pride in being your trusted partner for all your printing and packaging needs. With a commitment to quality, innovation, and creativity, we offer a comprehensive range of services to cater to your unique requirements.</p>
+</div>
+</section>
+
+<section id="shop" style="max-width: 1240px; margin: 0 auto; padding: 32px 32px 80px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 20px">
+<h2 style="margin: 0; font-size: 48px; line-height: 1.05; font-weight: 800; text-align: center">Recommend for you</h2>
+<div role="tablist" aria-label="Product filter" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; background: #fff; border: 1px solid #E6E3DC; padding: 6px; border-radius: 999px; box-shadow: 0 10px 0 #E6E3DC">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="4">
+<button role="tab" aria-selected="{{tb.on}}" onClick="{{tb.pick}}" style="border: 0; cursor: pointer; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; background: {{tb.bg}}; color: {{tb.fg}}">{{tb.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="15">
+<article class="tilt" style="background: #fff; border: 1px solid #E6E3DC; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column">
+<div style="position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #EEF3F8">
+<img src="{{p.src}}" alt="{{p.t}}" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<span style="position: absolute; top: 12px; left: 12px; background: {{accent}}; color: #fff; font-weight: 700; font-size: 11px; letter-spacing: 1px; padding: 5px 10px; border-radius: 999px">FEATURED</span>
+<sc-if value="{{p.off}}" hint-placeholder-val="{{false}}"><span style="position: absolute; top: 42px; left: 12px; background: #2E9E4F; color: #fff; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 999px">{{p.off}}</span></sc-if>
+</div>
+<div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #6A6F8F">{{p.c}}</span>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.25">{{p.t}}</h3>
+<a href="https://wa.me/923212168915" style="margin-top: auto; padding-top: 8px; font-weight: 600; font-size: 14px; color: #B81C2B">Order on WhatsApp →</a>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section id="services" style="background: #16205C; color: #fff">
+<div style="max-width: 1240px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; font-size: 48px; line-height: 1.05; font-weight: 800; text-align: center">Promotional items &amp; printing services</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; perspective: 1600px">
+<sc-for list="{{services}}" as="s" hint-placeholder-count="12">
+<article class="tilt" style="position: relative; border-radius: 22px; overflow: hidden; background: {{s.bg}}; color: #16205C; display: flex; flex-direction: column; box-shadow: 0 12px 0 rgba(0,0,0,.25)">
+<div style="aspect-ratio: 16 / 10; overflow: hidden"><img src="{{s.src}}" alt="{{s.t}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div style="padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #3D4570">{{s.c}}</span>
+<h3 style="margin: 0; font-size: 24px; font-weight: 800">{{s.t}}</h3>
+<a href="https://wa.me/923212168915" style="font-weight: 700; font-size: 15px; color: #16205C">Order now →</a>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="offers" style="padding: 80px 0 64px; background: #F7F6F2; overflow: hidden">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center">
+<h2 style="margin: 0; font-size: 48px; line-height: 1.05; font-weight: 800">Big Offers, Big Surprise</h2>
+<p style="margin: 0; font-size: 18px; color: #3D4570">You can enjoy up to 15% off on all the items, now is the perfect time to buy.</p>
+</div>
+<div style="position: relative; height: 440px; perspective: 1400px; margin-top: 30px">
+<div style="position: absolute; inset: 0; transform-style: preserve-3d">
+<sc-for list="{{offers}}" as="o" hint-placeholder-count="5">
+<button onClick="{{o.pick}}" aria-label="{{o.t}}" style="position: absolute; left: 50%; top: 20px; width: 300px; margin-left: -150px; padding: 0; border: 0; text-align: left; cursor: pointer; background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 60px rgba(22,32,92,.25); transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .7s; font-family: Inter, sans-serif; color: #16205C; transform: {{o.tr}}; opacity: {{o.op}}; z-index: {{o.z}}">
+<span style="display: block; position: relative; height: 260px; background: #EEF3F8"><img src="{{o.src}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; top: 14px; left: 14px; background: #2E9E4F; color: #fff; font-weight: 800; font-size: 15px; padding: 6px 12px; border-radius: 999px">{{o.off}}</span></span>
+<span style="display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 22px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #6A6F8F">{{o.c}}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; font-weight: 700; line-height: 1.25">{{o.t}}</span>
+</span>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; justify-content: center; gap: 12px">
+<button onClick="{{prev}}" aria-label="Previous offer" style="width: 52px; height: 52px; border-radius: 50%; border: 0; background: #16205C; color: #fff; font-size: 22px; cursor: pointer; box-shadow: 0 5px 0 {{accent}}">‹</button>
+<button onClick="{{next}}" aria-label="Next offer" style="width: 52px; height: 52px; border-radius: 50%; border: 0; background: #16205C; color: #fff; font-size: 22px; cursor: pointer; box-shadow: 0 5px 0 {{accent}}">›</button>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 32px 32px 80px">
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; perspective: 1000px">
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="5">
+<li style="flex: 1 1 190px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
+<div style="width: 130px; height: 130px; border-radius: 30px; background: #fff; border: 2px solid #16205C; box-shadow: 8px 10px 0 #16205C, 8px 10px 0 2px {{accent}}; display: flex; align-items: center; justify-content: center; animation: bob 4s ease-in-out infinite; animation-delay: {{st.d}}">
+<svg aria-hidden="true" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{st.p1}}" stroke="#16205C"></path><path d="{{st.p2}}" stroke="#D7263D"></path></svg>
+</div>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 14px; font-weight: 800; color: {{accent}}">STEP {{st.n}}</span>
+<h3 style="margin: -10px 0 0; font-size: 22px; font-weight: 800">{{st.t}}</h3>
+</li>
+</sc-for>
+</ol>
+</section>
+
+<section style="background: #fff">
+<div style="max-width: 1240px; margin: 0 auto; padding: 64px 32px; display: flex; flex-wrap: wrap; gap: 28px; perspective: 1600px">
+<div class="tilt" style="flex: 1 1 440px; min-width: 0; background: #EEF6FB; border-radius: 28px; padding: 48px; transform: rotateY(8deg); box-shadow: -14px 18px 0 #16205C; display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 90px; line-height: .6; font-weight: 800; color: #16205C">“</span>
+<h2 style="margin: 0; font-size: 40px; font-weight: 800; color: #0E5A86">Our Vision</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.75; color: #3D4570">At Safi &amp; Co, our vision is to be the foremost innovator and provider of printing and packaging solutions, setting the industry benchmark for excellence and customer satisfaction. We aspire to consistently exceed your expectations through cutting-edge technology, creativity, and a dedication to sustainable practices.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; font-weight: 700; font-style: italic">“Our Vision and Mission: Crafting Your Future with Precision and Passion”</p>
+</div>
+<div class="tilt" style="flex: 1 1 440px; min-width: 0; background: #FCEFF3; border-radius: 28px; padding: 48px; transform: rotateY(-8deg); box-shadow: 14px 18px 0 {{accent}}; display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 90px; line-height: .6; font-weight: 800; color: {{accent}}">“</span>
+<h2 style="margin: 0; font-size: 40px; font-weight: 800; color: #9A1043">Our Mission</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.75; color: #3D4570">We are on a mission to empower businesses, big and small, with the tools they need to stand out and succeed. Our commitment is to deliver exceptional printing and packaging solutions that enhance brand identity, drive marketing impact, and reduce our ecological footprint. Through our work, we aim to enrich the experiences of our clients and contribute to a more sustainable and visually appealing world.</p>
+</div>
+</div>
+</section>
+
+<section style="background: #F7F6F2; padding: 80px 0 40px; overflow: hidden">
+<h2 style="margin: 0 0 10px; font-size: 48px; font-weight: 800; text-align: center">Our Clients</h2>
+<div style="height: 300px; perspective: 1100px; display: flex; align-items: center; justify-content: center">
+<div style="position: relative; width: 150px; height: 150px; transform-style: preserve-3d; animation: ring 30s linear infinite">
+<sc-for list="{{clients}}" as="cl" hint-placeholder-count="9">
+<div style="position: absolute; inset: 0; border-radius: 50%; background: #fff; box-shadow: 0 18px 36px rgba(22,32,92,.18); display: flex; align-items: center; justify-content: center; transform: {{cl.tr}}">
+<img src="{{cl.src}}" alt="Client logo" style="width: 76%; height: 76%; object-fit: contain; display: block">
+</div>
+</sc-for>
+</div>
+</div>
+<div aria-hidden="true" style="width: 640px; max-width: 90%; height: 40px; margin: -30px auto 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(22,32,92,.18), transparent)"></div>
+</section>
+
+<section style="position: relative; background: #16205C; overflow: hidden; perspective: 1200px">
+<div aria-hidden="true" style="position: absolute; left: 6%; top: 40px; width: 120px; height: 120px; border-radius: 50%; border: 18px solid {{accent}}; animation: drift 7s ease-in-out infinite"></div>
+<div aria-hidden="true" style="position: absolute; right: 8%; bottom: 40px; width: 110px; height: 110px; background: #F5C518; border-radius: 22px; transform: rotate(20deg); animation: drift 9s ease-in-out infinite reverse"></div>
+<div aria-hidden="true" style="position: absolute; right: 22%; top: 30px; width: 60px; height: 60px; background: #29B5C8; border-radius: 50%; animation: drift 6s ease-in-out infinite"></div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 80px 32px; position: relative">
+<div class="tilt" style="max-width: 880px; margin: 0 auto; background: #fff; border-radius: 26px; padding: 44px 48px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; transform: rotateX(10deg); box-shadow: 0 16px 0 {{accent}}, 0 40px 80px rgba(0,0,0,.4)">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 34px; font-weight: 800; line-height: 1.1">Questions? Not sure what you need? Let us help.</h2>
+<p style="margin: 0; font-size: 17px; color: #3D4570">You deserve a partner who will treat your products and priorities like their own.</p>
+</div>
+<a href="https://wa.me/923212168915" style="background: {{accent}}; color: #fff; text-decoration: none; padding: 18px 30px; border-radius: 999px; font-weight: 700; font-size: 16px; box-shadow: 0 6px 0 #16205C">Get a Quote</a>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
+<h2 style="margin: 0; font-size: 48px; font-weight: 800; line-height: 1.05; flex: 1 1 340px">Why Choose Safi &amp; Co?</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #3D4570; flex: 1 1 560px">Safi &amp; Co is your trusted partner for all your printing and packaging requirements. We are dedicated to helping you make a lasting impact, create brand recognition, and drive your business forward. Let us bring your vision to life with our premium printing and packaging solutions. Contact us today to discuss your next project and discover the difference that Safi &amp; Co can make for your brand.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; perspective: 1200px">
+<sc-for list="{{why}}" as="w" hint-placeholder-count="4">
+<div class="tilt" style="background: #fff; border: 2px solid #16205C; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: 8px 10px 0 #16205C">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; font-weight: 800; line-height: 1; color: #fff; -webkit-text-stroke: 2px {{accent}}">{{w.n}}</span>
+<h3 style="margin: 0; font-size: 22px; font-weight: 800">{{w.t}}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #3D4570">{{w.d}}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<footer id="contact" style="background: #0E1645; color: #fff">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 28px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; background: #16205C; border-radius: 22px; padding: 28px 32px">
+<h2 style="margin: 0; font-size: 26px; font-weight: 800">Subscribe for offers &amp; new products</h2>
+<form style="display: flex; flex-wrap: wrap; gap: 10px; flex: 1 1 420px; max-width: 560px">
+<label for="sub-email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Email</label>
+<input id="sub-email" type="email" placeholder="Enter your email here" style="flex: 1 1 240px; min-width: 0; height: 52px; border-radius: 999px; border: 0; padding: 0 20px; font-size: 15px; font-family: Inter, sans-serif">
+<button type="button" style="height: 52px; padding: 0 28px; border-radius: 999px; border: 0; background: {{accent}}; color: #fff; font-weight: 700; letter-spacing: 1px; font-size: 14px; cursor: pointer">SUBSCRIBE</button>
+</form>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<img src="img/fd333c107cbd816564c3f45543f72bdf.jpg" alt="SAFI &amp; CO. Advertiser" style="width: 220px; height: auto; border-radius: 12px; display: block">
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #C9CEEA">At Safi &amp; Co, we believe in the power of collaboration. We invite you to partner with us on your journey to success. Let us craft a vibrant, compelling, and eco-conscious future for your brand through our printing and packaging solutions.</p>
+<a href="mailto:info@safico5.com" style="color: #fff">info@safico5.com</a>
+<a href="mailto:saficoadv@gmail.com" style="color: #fff">saficoadv@gmail.com</a>
+</div>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
+<span style="font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #9AA2D0">Menu</span>
+<a href="#top" style="color: #fff; text-decoration: none">Home</a>
+<a href="#shop" style="color: #fff; text-decoration: none">Shop</a>
+<a href="#services" style="color: #fff; text-decoration: none">Promotional Items</a>
+<a href="#services" style="color: #fff; text-decoration: none">Printing Services</a>
+<a href="#offers" style="color: #fff; text-decoration: none">Gift Sets</a>
+<a href="#offers" style="color: #fff; text-decoration: none">Flash Sale</a>
+<a href="#contact" style="color: #fff; text-decoration: none">Contact Us</a>
+</div>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
+<span style="font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #9AA2D0">Help</span>
+<a href="#contact" style="color: #fff; text-decoration: none">Customer Service</a>
+<a href="#privacy" style="color: #fff; text-decoration: none">Privacy Policy</a>
+<a href="#terms" style="color: #fff; text-decoration: none">Terms &amp; Condition</a>
+<a href="#shop" style="color: #fff; text-decoration: none">Best Seller</a>
+<a href="#services" style="color: #fff; text-decoration: none">Manufacturers</a>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px; color: #C9CEEA">
+<span style="font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #9AA2D0">Visit us</span>
+<span style="color: #fff; font-weight: 600">Timing 11 A.M to 9:00 P.M all day</span>
+<span style="line-height: 1.6">3rd Floor, Office # 327, Hakim Centre, Abdullah Haroon Road, Sadar, Karachi, Pakistan.</span>
+<a href="tel:+923212168915" style="color: #fff">Contact us: +92 321 2168915</a>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px">
+<sc-for list="{{socials}}" as="so" hint-placeholder-count="7">
+<a href="{{so.href}}" aria-label="{{so.label}}" style="width: 40px; height: 40px; border-radius: 50%; background: #1E2A78; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; text-decoration: none">{{so.short}}</a>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="border-top: 1px solid #2A336B; padding-top: 24px; text-align: center; font-size: 14px; color: #9AA2D0">© 2026 — Safico5.com All Rights Reserved!</div>
+</div>
+</footer>
+
+<a href="https://wa.me/923212168915" aria-label="Chat on WhatsApp" style="position: fixed; right: 24px; bottom: 24px; z-index: 50; width: 64px; height: 64px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; animation: pulse 2s infinite"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"></path><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1a4 4 0 0 1-2-2l1-1-1-2z"></path></svg></a>
+
+</div>
+</template>
+<script>
+
+class DCLogic{constructor(p){this.props=p||{};this.state={}}setState(o){Object.assign(this.state,typeof o==='function'?o(this.state):o);schedule()}}
+
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { rx: 0, ry: 0, tab: 'best', offer: 2, menu: false };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#D7263D';
+    const B = (id) => 'img/' + id + '.jpg';
+    const rot = ['rotateY(0deg)', 'rotateY(90deg)', 'rotateY(180deg)', 'rotateY(270deg)', 'rotateX(90deg)', 'rotateX(-90deg)'];
+    const faces = [
+      { label: 'Acrylic Shields', src: B('01f734065522001254a3442e5cd494d7') },
+      { label: 'Crystal Awards', src: B('d1f6674f68437b38de4bd63a94856fd7') },
+      { label: 'Caps & T-shirts', src: B('9bcd14fb0da60c47b1ddaff76da37bdd') },
+      { label: 'Brass & Steel', src: B('fbc4a3a91cdd7d089d5058c76c3b1647') },
+      { label: 'Custom Cushions', src: B('2d95d7c30d0e8159e5896d2afb4caf2b') },
+      { label: 'Business Cards', src: B('b466c6e66bc409d34342b14eb0bc26eb') }
+    ].map((f, i) => ({ ...f, t: rot[i] + ' translateZ(100px)' }));
+    const cats = ['Acrylic Souvenir', 'Brass & Steel Souvenir', 'Crystal Awards', 'Shields', 'Customized Gift Items', 'Caps & T-shirts', 'Computerized Stationery', 'Business Cards', 'Brochures', 'Panaflex Printing', 'Offset Printing'];
+    const all = [
+      { t: 'AcrShield-01', c: 'Acrylic Souvenir', src: B('01f734065522001254a3442e5cd494d7'), g: 'acr' },
+      { t: 'AcrShield-10', c: 'Acrylic Souvenir', src: B('eaf856a18e41d55541d42d4c57466ba8'), g: 'acr' },
+      { t: 'Acrylic Shield Digital UV Printing', c: 'Acrylic Souvenir, Shield', src: B('73a04a4d9adc390ab82f63a77d2fb449'), g: 'acr' },
+      { t: 'Black Magic Cushion Pillow Customized', c: 'Customized Gift Items, Pillow', src: B('e85bc49f1f868ca0d36658ca7820b135'), off: '-44%', g: 'trend' },
+      { t: 'Brass_Steel_Souvenir-09', c: 'Brass & Steel Souvenir', src: B('fbc4a3a91cdd7d089d5058c76c3b1647'), g: 'brass' },
+      { t: 'Brass_Steel_Souvenir-5', c: 'Brass & Steel Souvenir', src: B('129a20f88513e5735914fa493d8e9e43'), g: 'brass' },
+      { t: 'Business Cards', c: 'Business Cards', src: B('b466c6e66bc409d34342b14eb0bc26eb'), g: 'print' },
+      { t: 'Caps & T Shirts Gold & Silver Color', c: 'Caps & T-shirts, Customized Gift Items', src: B('0ac1f434b8b7de58c93977ee99388f5b'), off: '-55%', g: 'trend' },
+      { t: 'Caps & T-shirts', c: 'Caps & T-shirts, Customized Gift Items', src: B('9bcd14fb0da60c47b1ddaff76da37bdd'), g: 'trend' },
+      { t: 'Computerize Stationery', c: 'Computerized Stationery', src: B('e712529f30e1f2ad6eef6c354dd8037b'), g: 'print' },
+      { t: 'Crystal Award with Brass Star Digital Printing', c: 'Crystal Awards, Shield', src: B('d1f6674f68437b38de4bd63a94856fd7'), g: 'crystal' },
+      { t: 'CrystalSouvenir-09', c: 'Crystal Awards', src: B('fe97eb59aaf88aa2313594e52df5356f'), g: 'crystal' },
+      { t: 'Cushion-1', c: 'Cushions, Customized Gift Items', src: B('2d95d7c30d0e8159e5896d2afb4caf2b'), g: 'trend' },
+      { t: 'Custom Name Necklace Gold Plated', c: 'Customized Gift Items', src: B('50d2899f23092a2e7c1593f86209f02a'), off: '-52%', g: 'trend' }
+    ];
+    const tab = this.state.tab;
+    const pick = { best: () => true, feat: (p) => p.g !== 'trend', crystal: (p) => p.g === 'crystal' || p.g === 'acr', trend: (p) => p.g === 'trend' };
+    const mk = (id, label) => ({ label, on: tab === id ? 'true' : 'false', bg: tab === id ? accent : 'transparent', fg: tab === id ? '#fff' : '#16205C', pick: () => this.setState({ tab: id }) });
+    const offerList = [
+      { t: 'Genuine Leather Wallet with Special Engraving', c: 'Customized Gift Items, Wallets', src: B('df8b01d6007835b52790dc474f7a5c80'), off: '-50%' },
+      { t: 'Genuine Leather Wallet with Special Picture', c: 'Customized Gift Items, Wallets', src: B('46e5a5561e0f2068d30e9276824ff7e7'), off: '-45%' },
+      { t: 'Customized Your Special Picture for Mobile Cover', c: 'Customized Gift Items, Mobile Covers', src: B('743a9fd957420ddb4e70f00109175ea8'), off: '-53%' },
+      { t: 'Customized Laser Sketch & Name Lighter', c: 'Customized Gift Items, Lighter', src: B('cdff9848b48bd972900b5c1736af1aec'), off: '-53%' },
+      { t: 'Customized Digital Printing & Name Lighter', c: 'Customized Gift Items, Lighter', src: B('a4e372ae521c9af2b14fbaacc3acafcd'), off: '-53%' }
+    ];
+    const oi = this.state.offer, n = offerList.length;
+    const offers = offerList.map((o, i) => {
+      const d = i - oi, a = Math.abs(d);
+      return { ...o, tr: 'translateX(' + (d * 250) + 'px) translateZ(' + (-a * 180) + 'px) rotateY(' + (-d * 32) + 'deg)', op: a > 2 ? 0 : 1 - a * 0.18, z: 10 - a, pick: () => this.setState({ offer: i }) };
+    });
+    const clientIds = ['7d1aed2aa3668a584788b1048a02b606', '5cc0507ad0dec3494500abae39c73821', '4035c8366a2b0fc3e6fe980a4afff45d', '753c1b1d4300c2f087d554b835d975f9', '564e81dd6f2baefabb4262d4f875d849', 'e877cb528b49c303c66fda5dd56cdcf3', '564672a3c6361ef6c0bcff06aa28af6d', '77f7186d0b070ce928e5f6e98c2f66ab', '92a93c02b931ac40801f18f5fcc4c2d0'];
+    const clients = clientIds.map((id, i) => ({ src: B(id), tr: 'rotateY(' + (i * 40) + 'deg) translateZ(330px)' }));
+    return {
+      accent,
+      menuOpen: this.state.menu ? 'true' : 'false',
+      navCls: this.state.menu ? 'open' : '',
+      burgerPath: this.state.menu ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16',
+      toggleMenu: () => this.setState({ menu: !this.state.menu }),
+      closeMenu: () => this.setState({ menu: false }),
+      faces,
+      ticker: cats.concat(cats),
+      socials: [
+        { label: 'Facebook', short: 'f', href: '#facebook' },
+        { label: 'Email', short: '@', href: 'mailto:info@safico5.com' },
+        { label: 'Pinterest', short: 'P', href: '#pinterest' },
+        { label: 'Instagram', short: 'IG', href: '#instagram' },
+        { label: 'LinkedIn', short: 'in', href: '#linkedin' },
+        { label: 'WhatsApp', short: 'WA', href: 'https://wa.me/923212168915' },
+        { label: 'TikTok', short: 'TT', href: '#tiktok' }
+      ],
+      tabs: [mk('best', 'Best selling'), mk('feat', 'Featured'), mk('crystal', 'Crystal awards'), mk('trend', 'Trends')],
+      products: all.filter(pick[tab]),
+      services: [
+        { t: 'Leather Diary / Notebook Covers', c: 'Promotional Items / Stationery', src: B('258f7261d9870a84bd07c7bc07b05175'), bg: '#CFE3E6' },
+        { t: 'Books Printing', c: 'Colors Print / Printing / Stationery', src: B('3b170bcb267c7ee4ff3b61884c6f71e4'), bg: '#BFE6E2' },
+        { t: 'Panaflex | Billboard', c: 'Panaflex Printing', src: B('e53e8c0e28e244f0ba382831f8965346'), bg: '#BDF4F4' },
+        { t: 'T Shirts Printing', c: 'Designing / Printing / Promotional Items', src: B('49141fbb8bbcecc7407fc46be331b6d9'), bg: '#D6DEFC' },
+        { t: 'Fancy Box Maker', c: 'Promotional Items', src: B('e53094bf6ed4c859be81827cdf351fb3'), bg: '#DCE7C6' },
+        { t: 'Leather Book Folder', c: 'Promotional Items / Stationery', src: B('f79bc39ae53ee3dd82f90264899e6975'), bg: '#E8E3DA' },
+        { t: 'Labels Printing', c: 'Promotional Items', src: B('e5c89df580c9756d73cf4d305cf93e4a'), bg: '#ECEBFB' },
+        { t: 'Custom Food Box', c: 'Designing / Printing', src: B('138453489793caa948274524a9d1ec58'), bg: '#E5C8EA' },
+        { t: 'Trifold Brochure', c: 'Offset Printing', src: B('2edd60f80d82777b0bfc630dc8b84dd2'), bg: '#FDF5C6' },
+        { t: 'Sign Board Design', c: 'Panaflex Printing', src: B('b85297c923180483c62cb2c612da4041'), bg: '#DCE7C6' },
+        { t: 'Custom Wedding Cards', c: 'Printing', src: B('e43f90897e31e0bf6fd74db5b9aff7cd'), bg: '#E8E8E8' },
+        { t: 'Customize Calendar', c: 'Offset Printing / Promotional Items / Stationery', src: B('3728fdfdee70286ec27732d68e7d9d69'), bg: '#D9D9DE' }
+      ],
+      offers,
+      prev: () => this.setState({ offer: (oi - 1 + n) % n }),
+      next: () => this.setState({ offer: (oi + 1) % n }),
+      steps: [
+        { n: '01', t: 'Ordering', d: '0s', p1: 'M10 14h34v24H10zM6 42h42', p2: 'M40 8h18v14H46l-4 4v-4h-2zM27 22a4 4 0 1 0 0 .1M20 36c1-5 13-5 14 0' },
+        { n: '02', t: 'Payment', d: '.3s', p1: 'M22 8h30v48l-5-3-5 3-5-3-5 3-5-3zM28 20h18M28 28h18M28 36h12', p2: 'M16 18a10 10 0 1 0 .1 0M12 22h8l-1 8h-6z' },
+        { n: '03', t: 'Printing Process', d: '.6s', p1: 'M26 22h26v24H26zM34 22v10h10V22M26 46h-6', p2: 'M10 10h8l4 36M14 52a4 4 0 1 0 .1 0M44 52a4 4 0 1 0 .1 0M20 50h20' },
+        { n: '04', t: 'Ready to Shipping', d: '.9s', p1: 'M6 32h52v22H6zM18 32v10h8V32M38 32v10h8V32', p2: 'M24 10h18v22H24zM30 10v8h6v-8' },
+        { n: '05', t: 'Delivered', d: '1.2s', p1: 'M32 6a18 18 0 0 1 18 18c0 14-18 30-18 30S14 38 14 24A18 18 0 0 1 32 6z', p2: 'M24 18h16v14H24zM29 18v5h6v-5M18 56c4 3 24 3 28 0' }
+      ],
+      clients,
+      why: [
+        { n: '01', t: 'Quality Assurance', d: 'We are committed to delivering top-quality products that meet your standards. Our team of experienced professionals ensures each item is produced with precision and care.' },
+        { n: '02', t: 'Creativity & Customization', d: 'We believe in the power of creativity and offer tailored solutions to meet your unique needs. Whether you have a specific design in mind or need assistance with creative ideas, we’re here to help.' },
+        { n: '03', t: 'Timely Delivery', d: 'We understand the importance of meeting deadlines. Count on us for prompt delivery, ensuring that your marketing campaigns and business operations run smoothly.' },
+        { n: '04', t: 'Competitive Pricing', d: 'Our competitive pricing ensures that you get the best value for your investment without compromising on quality.' }
+      ],
+      sceneTransform: 'rotateX(' + this.state.rx + 'deg) rotateY(' + this.state.ry + 'deg)',
+      onMove: (e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        this.setState({ rx: -((e.clientY - r.top) / r.height - 0.5) * 18, ry: ((e.clientX - r.left) / r.width - 0.5) * 26 });
+      },
+      onLeave: () => this.setState({ rx: 0, ry: 0 })
+    };
+  }
+}
+
+
+const tpl=document.getElementById('tpl');
+const root=document.getElementById('root');
+const comp=new Component({});
+const get=(sc,path)=>path.split('.').reduce((o,k)=>o==null?o:o[k],sc);
+const HOLE=/\{\{\s*([\w.]+)\s*\}\}/g;
+const ONLY=/^\{\{\s*([\w.]+)\s*\}\}$/;
+function res(str,sc){const m=str.match(ONLY);if(m){const v=get(sc,m[1]);return v===undefined?'':v}
+  return str.replace(HOLE,(_,p)=>{const v=get(sc,p);return v==null||v===false?'':v})}
+function expand(node,sc,out){
+  if(node.nodeType===3){out.appendChild(document.createTextNode(res(node.nodeValue,sc)));return}
+  if(node.nodeType!==1)return;
+  const t=node.localName;
+  if(t==='sc-for'){const list=res(node.getAttribute('list'),sc)||[];const as=node.getAttribute('as');
+    list.forEach((it,i)=>{const s2=Object.assign({},sc,{[as]:it});node.childNodes.forEach(c=>expand(c,s2,out))});return}
+  if(t==='sc-if'){if(res(node.getAttribute('value'),sc))node.childNodes.forEach(c=>expand(c,sc,out));return}
+  const el=node.cloneNode(false);
+  for(const a of [...node.attributes]){
+    if(a.name.startsWith('hint-'))continue;
+    const v=res(a.value,sc);
+    if(/^on/.test(a.name)&&typeof v==='function'){el.removeAttribute(a.name);el['__'+a.name.toLowerCase()]=v;continue}
+    el.setAttribute(a.name,String(v));
+  }
+  node.childNodes.forEach(c=>expand(c,sc,el));
+  out.appendChild(el);
+}
+const EV=['onclick','onmousemove','onmouseleave'];
+function morph(a,b){
+  const ac=[...a.childNodes],bc=[...b.childNodes];
+  bc.forEach((n,i)=>{const o=ac[i];
+    if(!o){a.appendChild(n.cloneNode?adopt(n):n);return}
+    if(o.nodeType!==n.nodeType||o.nodeName!==n.nodeName){a.replaceChild(adopt(n),o);return}
+    if(n.nodeType===3){if(o.nodeValue!==n.nodeValue)o.nodeValue=n.nodeValue;return}
+    for(const at of [...o.attributes])if(!n.hasAttribute(at.name))o.removeAttribute(at.name);
+    for(const at of [...n.attributes])if(o.getAttribute(at.name)!==at.value)o.setAttribute(at.name,at.value);
+    EV.forEach(e=>{o['__'+e]=n['__'+e]});
+    morph(o,n)});
+  while(a.childNodes.length>bc.length)a.removeChild(a.lastChild);
+}
+function adopt(n){wire(n);return n}
+function wire(el){if(el.nodeType!==1)return;
+  EV.forEach(e=>{if(el['__'+e])el[e]=ev=>el['__'+e](ev)});
+  el.childNodes.forEach(wire)}
+function bindAll(el){if(el.nodeType!==1)return;EV.forEach(e=>{el[e]=ev=>{const f=el['__'+e];f&&f(ev)}});el.childNodes.forEach(bindAll)}
+function render(){
+  const vals=comp.renderVals();const frag=document.createElement('div');
+  tpl.content.childNodes.forEach(c=>expand(c,vals,frag));
+  if(!root.firstChild){while(frag.firstChild)root.appendChild(frag.firstChild);bindAll(root)}
+  else{morph(root,frag);bindAll(root)}
+}
+let q=false;function schedule(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;render()})}
+render();
+
+</script>
+</body>
+</html>
